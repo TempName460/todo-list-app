@@ -25,6 +25,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoListApp.Services.WebApi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoListApp.Services.Database", "TodoListApp.Services.Database\TodoListApp.Services.Database.csproj", "{9019C9A7-EBB9-4C0F-A5AA-99E9A4BB4B5F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoListApp.Services.Tests", "TodoListApp.Services.Tests\TodoListApp.Services.Tests.csproj", "{5FA98DF8-A150-4092-B7C0-D2F5A01B13C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoListApp.WebApi.Tests", "TodoListApp.WebApi.Tests\TodoListApp.WebApi.Tests.csproj", "{3A34D86C-FDAF-479C-AAA6-2DABD661472F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +59,14 @@ Global
 		{9019C9A7-EBB9-4C0F-A5AA-99E9A4BB4B5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9019C9A7-EBB9-4C0F-A5AA-99E9A4BB4B5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9019C9A7-EBB9-4C0F-A5AA-99E9A4BB4B5F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5FA98DF8-A150-4092-B7C0-D2F5A01B13C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FA98DF8-A150-4092-B7C0-D2F5A01B13C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FA98DF8-A150-4092-B7C0-D2F5A01B13C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FA98DF8-A150-4092-B7C0-D2F5A01B13C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A34D86C-FDAF-479C-AAA6-2DABD661472F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A34D86C-FDAF-479C-AAA6-2DABD661472F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A34D86C-FDAF-479C-AAA6-2DABD661472F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A34D86C-FDAF-479C-AAA6-2DABD661472F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

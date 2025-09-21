@@ -227,6 +227,7 @@ dotnet_diagnostic.CA1724.severity = error     # Type names should not match name
 dotnet_diagnostic.CA1725.severity = error     # Parameter names should match base declaration
 # Performance rules
 dotnet_diagnostic.CA1806.severity = error     # Do not ignore method results
+dotnet_diagnostic.CA1848.severity = none      # Ignore Logging performance warnings
 # Reliability rules
 dotnet_diagnostic.CA2007.severity = none      # Do not directly await a Task
 # Usage rules

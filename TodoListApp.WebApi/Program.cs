@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TodoListApp.Services.Database.Context;
+using TodoListApp.Services.Database.Services;
+using TodoListApp.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,8 @@ builder.Services.AddDbContext<TodoListDbContext>(options =>
     _ = options.UseSqlServer(builder.Configuration["ConnectionStrings:TodoListDb"]);
 });
 
+builder.Services.AddScoped<ITodoListService, TodoListDatabaseService>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -18,8 +22,8 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    _ = app.UseSwagger();
+    _ = app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
