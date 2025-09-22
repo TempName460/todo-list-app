@@ -21,6 +21,8 @@ public class TaskModel
 
     //public int TaskStatusId { get; set; }
 
+    public bool IsCompleted { get; set; }
+
     [Required]
     public int TodoListId { get; set; }
 }

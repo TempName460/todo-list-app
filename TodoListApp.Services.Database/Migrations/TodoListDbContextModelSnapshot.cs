@@ -36,6 +36,9 @@ namespace TodoListApp.Services.Database.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
@@ -57,8 +60,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 1,
                             Description = "Complete the final report for Q4",
-                            EndDate = new DateTime(2025, 9, 24, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(295),
-                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2025, 9, 24, 21, 29, 32, 728, DateTimeKind.Utc).AddTicks(2664),
+                            IsCompleted = false,
+                            StartDate = new DateTime(2025, 9, 23, 3, 29, 32, 728, DateTimeKind.Local).AddTicks(2661),
                             Title = "Finish project report",
                             TodoListId = 1
                         },
@@ -66,8 +70,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 2,
                             Description = "Slides for Monday meeting",
-                            EndDate = new DateTime(2025, 9, 23, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(306),
-                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2025, 9, 23, 21, 29, 32, 728, DateTimeKind.Utc).AddTicks(2679),
+                            IsCompleted = false,
+                            StartDate = new DateTime(2025, 9, 23, 3, 29, 32, 728, DateTimeKind.Local).AddTicks(2677),
                             Title = "Prepare meeting slides",
                             TodoListId = 1
                         },
@@ -75,8 +80,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 3,
                             Description = "Milk, eggs, bread",
-                            EndDate = new DateTime(2025, 9, 25, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(310),
-                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2025, 9, 25, 21, 29, 32, 728, DateTimeKind.Utc).AddTicks(2684),
+                            IsCompleted = false,
+                            StartDate = new DateTime(2025, 9, 23, 3, 29, 32, 728, DateTimeKind.Local).AddTicks(2683),
                             Title = "Buy groceries",
                             TodoListId = 2
                         });

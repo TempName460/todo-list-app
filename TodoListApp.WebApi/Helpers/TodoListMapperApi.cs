@@ -29,6 +29,7 @@ public static class TodoListMapperApi
             StartDate = model.StartDate,
             EndDate = model.EndDate,
             //TaskStatusId = model.TaskStatusId,
+            IsCompleted = model.IsCompleted,
             TodoListId = model.TodoListId,
         };
     }
@@ -60,6 +61,7 @@ public static class TodoListMapperApi
             StartDate = model.StartDate,
             EndDate = model.EndDate,
             //TaskStatusId = model.TaskStatusId,
+            IsCompleted = model.IsCompleted,
             TodoListId = model.TodoListId,
         };
     }
@@ -91,6 +93,7 @@ public static class TodoListMapperApi
             StartDate = model.StartDate,
             EndDate = model.EndDate,
             //TaskStatusId = model.TaskStatusId,
+            IsCompleted = model.IsCompleted,
             TodoListId = model.TodoListId,
         };
     }

@@ -13,6 +13,8 @@ public class TaskEntity
 
     //public int TaskStatusId { get; set; }
 
+    public bool IsCompleted { get; set; }
+
     public int TodoListId { get; set; }
 
     public TodoListEntity? TodoList { get; set; }

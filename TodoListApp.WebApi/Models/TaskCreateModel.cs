@@ -19,6 +19,8 @@ public class TaskCreateModel
 
     //public int TaskStatusId { get; set; }
 
+    public bool IsCompleted { get; set; }
+
     [Required]
     public int TodoListId { get; set; }
 }

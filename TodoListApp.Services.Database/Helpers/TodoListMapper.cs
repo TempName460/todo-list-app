@@ -31,6 +31,7 @@ public static class TodoListMapper
             StartDate = taskEntity.StartDate,
             EndDate = taskEntity.EndDate,
             //TaskStatusId = taskEntity.TaskStatusId,
+            IsCompleted = taskEntity.IsCompleted,
             TodoListId = taskEntity.TodoListId,
         };
     }
@@ -62,6 +63,7 @@ public static class TodoListMapper
             StartDate = taskModel.StartDate,
             EndDate = taskModel.EndDate,
             //TaskStatusId = taskModel.TaskStatusId,
+            IsCompleted = taskModel.IsCompleted,
             TodoListId = taskModel.TodoListId,
         };
     }
@@ -74,6 +76,7 @@ public static class TodoListMapper
         entity.StartDate = model.StartDate;
         entity.EndDate = model.EndDate;
         //entity.TaskStatusId = model.TaskStatusId;
+        entity.IsCompleted = model.IsCompleted;
         entity.TodoListId = model.TodoListId;
     }
 }
