@@ -20,15 +20,10 @@ public class TodoListController : ControllerBase
 
     // Create
     [HttpPost]
-    public async Task<ActionResult<TodoListModel>> Create(TodoListCreateModel? model)
+    public async Task<ActionResult<TodoListModel>> Create(TodoListCreateModel model)
     {
         try
         {
-            if (model == null)
-            {
-                return this.BadRequest("Request body can not be null");
-            }
-
             if (!this.ModelState.IsValid)
             {
                 return this.BadRequest(this.ModelState);

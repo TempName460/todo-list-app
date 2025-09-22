@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TodoListApp.Services.Database.Context;
-using TodoListApp.Services.Database.Helper;
+using TodoListApp.Services.Database.Helpers;
 using TodoListApp.Services.Interfaces;
 using TodoListApp.Services.Models;
 
@@ -15,9 +15,9 @@ public class TodoListDatabaseService : ITodoListService
     }
 
     // Create
-    public async Task<TodoList> AddAsync(TodoList todoList)
+    public async Task<TodoList> AddAsync(TodoList t)
     {
-        var entity = TodoListMapper.ToEntity(todoList);
+        var entity = TodoListMapper.ToEntity(t);
         _ = this.context.Add(entity);
         _ = await this.context.SaveChangesAsync();
 
@@ -43,21 +43,21 @@ public class TodoListDatabaseService : ITodoListService
     }
 
     // Update
-    public async Task<bool> UpdateAsync(TodoList todoList)
+    public async Task<bool> UpdateAsync(TodoList t)
     {
-        ArgumentNullException.ThrowIfNull(todoList);
+        ArgumentNullException.ThrowIfNull(t);
 
-        var entity = await this.context.TodoLists.FindAsync(todoList.Id);
+        var entity = await this.context.TodoLists.FindAsync(t.Id);
 
         if (entity == null)
         {
             return false;
         }
 
-        entity.Title = todoList.Title;
-        entity.Description = todoList.Description;
-        entity.StartDate = todoList.StartDate;
-        entity.OwnerId = todoList.OwnerId;
+        entity.Title = t.Title;
+        entity.Description = t.Description;
+        entity.StartDate = t.StartDate;
+        entity.OwnerId = t.OwnerId;
 
         _ = await this.context.SaveChangesAsync();
         return true;

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TodoListApp.Services.Database.Context;
 using TodoListApp.Services.Database.Services;
 using TodoListApp.Services.Interfaces;
-using TodoListApp.Services.Models;
+using TodoListApp.Services.Tests.Helpers;
 using Xunit;
 
 namespace TodoListApp.Services.Tests.ServicesTests
@@ -25,7 +25,7 @@ namespace TodoListApp.Services.Tests.ServicesTests
         public async Task AddAsyncSuccess()
         {
             // Arrange
-            var todoList = CreateCorrectTodoListModel(1);
+            var todoList = Utils.CreateCorrectTodoListModel(1);
 
             // Act
             _ = await this.service.AddAsync(todoList);
@@ -43,7 +43,7 @@ namespace TodoListApp.Services.Tests.ServicesTests
         public async Task GetAllAsyncSuccess()
         {
             // Arrange
-            var todoList = CreateCorrectTodoListModel(1);
+            var todoList = Utils.CreateCorrectTodoListModel(1);
             _ = await this.service.AddAsync(todoList);
 
             // Act
@@ -60,7 +60,7 @@ namespace TodoListApp.Services.Tests.ServicesTests
         public async Task GetByIdAsyncSuccess()
         {
             // Arrange
-            var todoList = CreateCorrectTodoListModel(1);
+            var todoList = Utils.CreateCorrectTodoListModel(1);
             _ = await this.service.AddAsync(todoList);
 
             // Act
@@ -77,10 +77,10 @@ namespace TodoListApp.Services.Tests.ServicesTests
         public async Task UpdateAsync()
         {
             // Arrange
-            var todoList = CreateCorrectTodoListModel(1);
+            var todoList = Utils.CreateCorrectTodoListModel(1);
             _ = await this.service.AddAsync(todoList);
 
-            var newTodoList = CreateCorrectTodoListModel(2);
+            var newTodoList = Utils.CreateCorrectTodoListModel(2);
             newTodoList.Id = 1;
 
             // Act
@@ -100,7 +100,7 @@ namespace TodoListApp.Services.Tests.ServicesTests
         {
 
             // Arrange
-            var todoList = CreateCorrectTodoListModel(1);
+            var todoList = Utils.CreateCorrectTodoListModel(1);
             _ = await this.service.AddAsync(todoList);
 
             // Act
@@ -109,11 +109,6 @@ namespace TodoListApp.Services.Tests.ServicesTests
 
             // Arrange
             Assert.Null(fetched);
-        }
-
-        public static TodoList CreateCorrectTodoListModel(int id)
-        {
-            return new TodoList() { Id = id, Title = $"{id}", Description = $"{id}", StartDate = DateTime.Today, OwnerId = Guid.NewGuid().ToString() };
         }
 
         public void Dispose()

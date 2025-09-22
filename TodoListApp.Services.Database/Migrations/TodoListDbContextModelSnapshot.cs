@@ -22,6 +22,66 @@ namespace TodoListApp.Services.Database.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TodoListId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TodoListId");
+
+                    b.ToTable("Tasks");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Complete the final report for Q4",
+                            EndDate = new DateTime(2025, 9, 24, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(295),
+                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Finish project report",
+                            TodoListId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Slides for Monday meeting",
+                            EndDate = new DateTime(2025, 9, 23, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(306),
+                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Prepare meeting slides",
+                            TodoListId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Milk, eggs, bread",
+                            EndDate = new DateTime(2025, 9, 25, 21, 2, 9, 981, DateTimeKind.Utc).AddTicks(310),
+                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Buy groceries",
+                            TodoListId = 2
+                        });
+                });
+
             modelBuilder.Entity("TodoListApp.Services.Database.Entities.TodoListEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -54,7 +114,7 @@ namespace TodoListApp.Services.Database.Migrations
                             Id = 1,
                             Description = "This is seeded data.",
                             OwnerId = "",
-                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Sample List"
                         },
                         new
@@ -62,9 +122,25 @@ namespace TodoListApp.Services.Database.Migrations
                             Id = 2,
                             Description = "Buy milk, eggs, bread",
                             OwnerId = "",
-                            StartDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Groceries"
                         });
+                });
+
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskEntity", b =>
+                {
+                    b.HasOne("TodoListApp.Services.Database.Entities.TodoListEntity", "TodoList")
+                        .WithMany("Tasks")
+                        .HasForeignKey("TodoListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TodoList");
+                });
+
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TodoListEntity", b =>
+                {
+                    b.Navigation("Tasks");
                 });
 #pragma warning restore 612, 618
         }

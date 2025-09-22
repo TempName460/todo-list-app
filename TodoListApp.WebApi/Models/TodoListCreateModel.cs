@@ -10,7 +10,6 @@ public class TodoListCreateModel
     public string Title { get; set; } = string.Empty;
 
     [MaxLength(200)]
-    [MinLength(5)]
     public string? Description { get; set; }
 
     [Required]

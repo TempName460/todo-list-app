@@ -43,17 +43,6 @@ namespace TodoListApp.WebApi.Tests.ControllersTests
         }
 
         [Fact]
-        public async Task CreateModelIsNullReturnsBadRequest()
-        {
-            // Act
-            var res = await this.controller.Create(null);
-
-            // Assert
-            var badRequest = Assert.IsType<BadRequestObjectResult>(res.Result);
-            Assert.Equal("Request body can not be null", badRequest.Value);
-        }
-
-        [Fact]
         public async Task CreateModelStateIsIncorrectReturnsBadRequest()
         {
             // Arrange

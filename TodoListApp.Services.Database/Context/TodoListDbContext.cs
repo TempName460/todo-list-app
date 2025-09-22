@@ -12,6 +12,8 @@ public class TodoListDbContext : DbContext
 
     public DbSet<TodoListEntity> TodoLists => this.Set<TodoListEntity>();
 
+    public DbSet<TaskEntity> Tasks => this.Set<TaskEntity>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -19,5 +21,37 @@ public class TodoListDbContext : DbContext
         _ = modelBuilder.Entity<TodoListEntity>().HasData(
             new TodoListEntity { Id = 1, Title = "Sample List", Description = "This is seeded data." },
             new TodoListEntity { Id = 2, Title = "Groceries", Description = "Buy milk, eggs, bread" });
+
+        _ = modelBuilder.Entity<TaskEntity>().HasData(
+                new TaskEntity
+                {
+                    Id = 1,
+                    Title = "Finish project report",
+                    Description = "Complete the final report for Q4",
+                    StartDate = DateTime.Now,
+                    EndDate = DateTime.UtcNow.AddDays(2),
+                    //TaskStatusId = 1,
+                    TodoListId = 1,
+                },
+                new TaskEntity
+                {
+                    Id = 2,
+                    Title = "Prepare meeting slides",
+                    Description = "Slides for Monday meeting",
+                    StartDate = DateTime.Now,
+                    EndDate = DateTime.UtcNow.AddDays(1),
+                    //TaskStatusId = 1,
+                    TodoListId = 1,
+                },
+                new TaskEntity
+                {
+                    Id = 3,
+                    Title = "Buy groceries",
+                    Description = "Milk, eggs, bread",
+                    StartDate = DateTime.Now,
+                    EndDate = DateTime.UtcNow.AddDays(3),
+                    //TaskStatusId = 1,
+                    TodoListId = 2,
+                });
     }
 }

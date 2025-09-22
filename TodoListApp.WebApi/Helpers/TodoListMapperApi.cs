@@ -5,6 +5,7 @@ namespace TodoListApp.WebApi.Helpers;
 
 public static class TodoListMapperApi
 {
+    // ToApiModelFromCreateModel
     public static TodoList ToApiModelFromCreateModel(TodoListCreateModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
@@ -17,6 +18,22 @@ public static class TodoListMapperApi
         };
     }
 
+    public static Services.Models.TaskModel ToApiModelFromCreateModel(TaskCreateModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new Services.Models.TaskModel
+        {
+            Title = model.Title,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            EndDate = model.EndDate,
+            //TaskStatusId = model.TaskStatusId,
+            TodoListId = model.TodoListId,
+        };
+    }
+
+    // ToApiModelFromModel
     public static TodoList ToApiModelFromModel(TodoListModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
@@ -31,6 +48,23 @@ public static class TodoListMapperApi
         };
     }
 
+    public static Services.Models.TaskModel ToApiModelFromModel(Models.TaskModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new Services.Models.TaskModel
+        {
+            Id = model.Id,
+            Title = model.Title,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            EndDate = model.EndDate,
+            //TaskStatusId = model.TaskStatusId,
+            TodoListId = model.TodoListId,
+        };
+    }
+
+    // ToModelFromApiModel
     public static TodoListModel ToModelFromApiModel(TodoList model)
     {
         ArgumentNullException.ThrowIfNull(model);
@@ -42,6 +76,22 @@ public static class TodoListMapperApi
             Description = model.Description,
             StartDate = model.StartDate,
             OwnerId = model.OwnerId,
+        };
+    }
+
+    public static Models.TaskModel ToModelFromApiModel(Services.Models.TaskModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new Models.TaskModel
+        {
+            Id = model.Id,
+            Title = model.Title,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            EndDate = model.EndDate,
+            //TaskStatusId = model.TaskStatusId,
+            TodoListId = model.TodoListId,
         };
     }
 }

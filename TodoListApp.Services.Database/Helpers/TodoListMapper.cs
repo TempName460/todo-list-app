@@ -1,9 +1,10 @@
 using TodoListApp.Services.Database.Entities;
 using TodoListApp.Services.Models;
 
-namespace TodoListApp.Services.Database.Helper;
+namespace TodoListApp.Services.Database.Helpers;
 public static class TodoListMapper
 {
+    // ToModel
     public static TodoList ToModel(TodoListEntity todoListEntity)
     {
         ArgumentNullException.ThrowIfNull(todoListEntity);
@@ -18,6 +19,23 @@ public static class TodoListMapper
         };
     }
 
+    public static TaskModel ToModel(TaskEntity taskEntity)
+    {
+        ArgumentNullException.ThrowIfNull(taskEntity);
+
+        return new TaskModel
+        {
+            Id = taskEntity.Id,
+            Title = taskEntity.Title,
+            Description = taskEntity.Description,
+            StartDate = taskEntity.StartDate,
+            EndDate = taskEntity.EndDate,
+            //TaskStatusId = taskEntity.TaskStatusId,
+            TodoListId = taskEntity.TodoListId,
+        };
+    }
+
+    // ToEntity
     public static TodoListEntity ToEntity(TodoList todoList)
     {
         ArgumentNullException.ThrowIfNull(todoList);
@@ -30,5 +48,32 @@ public static class TodoListMapper
             StartDate = todoList.StartDate,
             OwnerId = todoList.OwnerId,
         };
+    }
+
+    public static TaskEntity ToEntity(TaskModel taskModel)
+    {
+        ArgumentNullException.ThrowIfNull(taskModel);
+
+        return new TaskEntity
+        {
+            Id = taskModel.Id,
+            Title = taskModel.Title,
+            Description = taskModel.Description,
+            StartDate = taskModel.StartDate,
+            EndDate = taskModel.EndDate,
+            //TaskStatusId = taskModel.TaskStatusId,
+            TodoListId = taskModel.TodoListId,
+        };
+    }
+
+    // Applying changes
+    public static void ApplyChanges(TaskEntity entity, TaskModel model)
+    {
+        entity.Title = model.Title;
+        entity.Description = model.Description;
+        entity.StartDate = model.StartDate;
+        entity.EndDate = model.EndDate;
+        //entity.TaskStatusId = model.TaskStatusId;
+        entity.TodoListId = model.TodoListId;
     }
 }
