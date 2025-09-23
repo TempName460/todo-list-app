@@ -14,6 +14,8 @@ public class TodoListDbContext : DbContext
 
     public DbSet<TaskEntity> Tasks => this.Set<TaskEntity>();
 
+    public DbSet<TaskAssignmentEntity> TaskAssignments => this.Set<TaskAssignmentEntity>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -53,5 +55,10 @@ public class TodoListDbContext : DbContext
                     //TaskStatusId = 1,
                     TodoListId = 2,
                 });
+
+        _ = modelBuilder.Entity<TaskAssignmentEntity>().HasData(
+            new TaskAssignmentEntity { Id = 1, TaskId = 1, UserId = "user1" },
+            new TaskAssignmentEntity { Id = 2, TaskId = 2, UserId = "user1" },
+            new TaskAssignmentEntity { Id = 3, TaskId = 3, UserId = "user2" });
     }
 }

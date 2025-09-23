@@ -25,4 +25,6 @@ public class TaskModel
 
     [Required]
     public int TodoListId { get; set; }
+
+    public bool IsLate => !this.IsCompleted && DateTime.UtcNow > this.EndDate;
 }

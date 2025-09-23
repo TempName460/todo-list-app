@@ -23,4 +23,6 @@ public class TaskCreateModel
 
     [Required]
     public int TodoListId { get; set; }
+
+    public bool IsLate { get; set; }
 }

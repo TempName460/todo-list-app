@@ -14,6 +14,7 @@ builder.Services.AddDbContext<TodoListDbContext>(options =>
 
 builder.Services.AddScoped<ITodoListService, TodoListDatabaseService>();
 builder.Services.AddScoped<ITaskService, TaskDatabaseService>();
+builder.Services.AddScoped<ITaskAssignmentService, TaskAssignmentDatabaseService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

@@ -18,4 +18,6 @@ public class TaskEntity
     public int TodoListId { get; set; }
 
     public TodoListEntity? TodoList { get; set; }
+
+    public IEnumerable<TaskAssignmentEntity> Assignments { get; set; } = new List<TaskAssignmentEntity>();
 }

@@ -36,6 +36,18 @@ public static class TodoListMapper
         };
     }
 
+    public static TaskAssignment ToModel(TaskAssignmentEntity entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        return new TaskAssignment
+        {
+            Id = entity.Id,
+            TaskId = entity.TaskId,
+            UserId = entity.UserId,
+        };
+    }
+
     // ToEntity
     public static TodoListEntity ToEntity(TodoList todoList)
     {
@@ -65,6 +77,18 @@ public static class TodoListMapper
             //TaskStatusId = taskModel.TaskStatusId,
             IsCompleted = taskModel.IsCompleted,
             TodoListId = taskModel.TodoListId,
+        };
+    }
+
+    public static TaskAssignmentEntity ToEntity(TaskAssignment model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new TaskAssignmentEntity
+        {
+            Id = model.Id,
+            TaskId = model.TaskId,
+            UserId = model.UserId,
         };
     }
 
