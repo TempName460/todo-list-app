@@ -12,7 +12,5 @@ public class TodoListEntity
 
     public DateTime StartDate { get; set; } = DateTime.Today;
 
-    public string OwnerId { get; set; } = string.Empty;
-
     public ICollection<TaskEntity> Tasks { get; set; } = new Collection<TaskEntity>();
 }

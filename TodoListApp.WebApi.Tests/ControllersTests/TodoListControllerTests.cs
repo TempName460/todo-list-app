@@ -5,7 +5,7 @@ using Moq;
 using TodoListApp.Services.Interfaces;
 using TodoListApp.Services.Models;
 using TodoListApp.WebApi.Controllers;
-using TodoListApp.WebApi.Models;
+using TodoListApp.WebApi.Models.Models;
 using Xunit;
 
 namespace TodoListApp.WebApi.Tests.ControllersTests
@@ -39,7 +39,6 @@ namespace TodoListApp.WebApi.Tests.ControllersTests
             var fetched = Assert.IsType<TodoList>(createdAtActionResult.Value);
             Assert.Equal(todoList.Title, fetched.Title);
             Assert.Equal(todoList.Description, fetched.Description);
-            Assert.Equal(todoList.OwnerId, fetched.OwnerId);
         }
 
         [Fact]
@@ -75,7 +74,6 @@ namespace TodoListApp.WebApi.Tests.ControllersTests
             var fetched = Assert.IsType<TodoListModel>(okResult.Value);
             Assert.Equal(todoList.Title, fetched.Title);
             Assert.Equal(todoList.Description, fetched.Description);
-            Assert.Equal(todoList.OwnerId, fetched.OwnerId);
         }
 
         [Fact]
@@ -95,7 +93,6 @@ namespace TodoListApp.WebApi.Tests.ControllersTests
             _ = Assert.Single(fetched);
             Assert.Equal(todoList.Title, fetched.First().Title);
             Assert.Equal(todoList.Description, fetched.First().Description);
-            Assert.Equal(todoList.OwnerId, fetched.First().OwnerId);
         }
 
         [Fact]
@@ -124,17 +121,17 @@ namespace TodoListApp.WebApi.Tests.ControllersTests
 
         public static TodoListModel CreateCorrectModel(int id)
         {
-            return new TodoListModel { Id = id, Title = $"{id}", Description = $"{id}", StartDate = DateTime.Now, OwnerId = $"{id}" };
+            return new TodoListModel { Id = id, Title = $"{id}", Description = $"{id}", StartDate = DateTime.Now };
         }
 
         public static TodoList CreateCorrectObject(int id)
         {
-            return new TodoList { Id = id, Title = $"{id}", Description = $"{id}", StartDate = DateTime.Now, OwnerId = $"{id}" };
+            return new TodoList { Id = id, Title = $"{id}", Description = $"{id}", StartDate = DateTime.Now };
         }
 
         public static TodoListCreateModel CreateCorrectCreateObject(int id)
         {
-            return new TodoListCreateModel { Title = $"{id}", Description = $"{id}", OwnerId = $"{id}" };
+            return new TodoListCreateModel { Title = $"{id}", Description = $"{id}" };
         }
     }
 }

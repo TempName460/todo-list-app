@@ -15,7 +15,6 @@ public static class TodoListMapper
             Title = todoListEntity.Title,
             Description = todoListEntity.Description,
             StartDate = todoListEntity.StartDate,
-            OwnerId = todoListEntity.OwnerId,
         };
     }
 
@@ -59,7 +58,6 @@ public static class TodoListMapper
             Title = todoList.Title,
             Description = todoList.Description,
             StartDate = todoList.StartDate,
-            OwnerId = todoList.OwnerId,
         };
     }
 

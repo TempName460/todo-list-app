@@ -36,7 +36,6 @@ namespace TodoListApp.Services.Tests.ServicesTests
             Assert.Equal(1, fetched.Id);
             Assert.Equal(todoList.Title, fetched.Title);
             Assert.Equal(todoList.Description, fetched.Description);
-            Assert.NotNull(fetched.OwnerId);
         }
 
         [Fact]
@@ -53,7 +52,6 @@ namespace TodoListApp.Services.Tests.ServicesTests
             _ = Assert.Single(fetched);
             Assert.Equal("1", fetched.First().Title);
             Assert.Equal("1", fetched.First().Description);
-            Assert.NotNull(fetched.First().OwnerId);
         }
 
         [Fact]
@@ -70,7 +68,6 @@ namespace TodoListApp.Services.Tests.ServicesTests
             Assert.NotNull(fetched);
             Assert.Equal("1", fetched.Title);
             Assert.Equal("1", fetched.Description);
-            Assert.NotNull(fetched.OwnerId);
         }
 
         [Fact]
@@ -92,7 +89,6 @@ namespace TodoListApp.Services.Tests.ServicesTests
             Assert.NotNull(fetched);
             Assert.Equal("2", fetched.Title);
             Assert.Equal("2", fetched.Description);
-            Assert.NotNull(fetched.OwnerId);
         }
 
         [Fact]

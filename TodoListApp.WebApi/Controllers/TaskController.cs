@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.Services.Interfaces;
-using TodoListApp.WebApi.Helpers;
-using TodoListApp.WebApi.Models;
+using TodoListApp.WebApi.Models.Helpers;
+using TodoListApp.WebApi.Models.Models;
 
 namespace TodoListApp.WebApi.Controllers;
 
-[Route("api/todolists/{todoListId}/[controller]")]
+[Route("api/TodoList/{todoListId}/[controller]")]
 [ApiController]
 public class TaskController : ControllerBase
 {

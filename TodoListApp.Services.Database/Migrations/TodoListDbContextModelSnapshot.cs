@@ -102,9 +102,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 1,
                             Description = "Complete the final report for Q4",
-                            EndDate = new DateTime(2025, 9, 25, 0, 23, 53, 732, DateTimeKind.Utc).AddTicks(1626),
+                            EndDate = new DateTime(2025, 9, 26, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(266),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 23, 6, 23, 53, 732, DateTimeKind.Local).AddTicks(1625),
+                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(264),
                             Title = "Finish project report",
                             TodoListId = 1
                         },
@@ -112,9 +112,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 2,
                             Description = "Slides for Monday meeting",
-                            EndDate = new DateTime(2025, 9, 24, 0, 23, 53, 732, DateTimeKind.Utc).AddTicks(1636),
+                            EndDate = new DateTime(2025, 9, 25, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(279),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 23, 6, 23, 53, 732, DateTimeKind.Local).AddTicks(1635),
+                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(278),
                             Title = "Prepare meeting slides",
                             TodoListId = 1
                         },
@@ -122,9 +122,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 3,
                             Description = "Milk, eggs, bread",
-                            EndDate = new DateTime(2025, 9, 26, 0, 23, 53, 732, DateTimeKind.Utc).AddTicks(1637),
+                            EndDate = new DateTime(2025, 9, 27, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(283),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 23, 6, 23, 53, 732, DateTimeKind.Local).AddTicks(1637),
+                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(282),
                             Title = "Buy groceries",
                             TodoListId = 2
                         });
@@ -139,10 +139,6 @@ namespace TodoListApp.Services.Database.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OwnerId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("StartDate")
@@ -161,16 +157,14 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 1,
                             Description = "This is seeded data.",
-                            OwnerId = "",
-                            StartDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Local),
+                            StartDate = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Sample List"
                         },
                         new
                         {
                             Id = 2,
                             Description = "Buy milk, eggs, bread",
-                            OwnerId = "",
-                            StartDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Local),
+                            StartDate = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Groceries"
                         });
                 });

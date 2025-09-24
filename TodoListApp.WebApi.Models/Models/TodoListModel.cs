@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TodoListApp.WebApi.Models;
+namespace TodoListApp.WebApi.Models.Models;
 
-public class TodoListCreateModel
+public class TodoListModel
 {
+    public int Id { get; set; }
+
     [Required]
     [MaxLength(50)]
     [MinLength(5)]
@@ -12,6 +14,5 @@ public class TodoListCreateModel
     [MaxLength(200)]
     public string? Description { get; set; }
 
-    [Required]
-    public string OwnerId { get; set; } = string.Empty;
+    public DateTime StartDate { get; set; }
 }

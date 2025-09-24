@@ -1,7 +1,7 @@
 using TodoListApp.Services.Models;
-using TodoListApp.WebApi.Models;
+using TodoListApp.WebApi.Models.Models;
 
-namespace TodoListApp.WebApi.Helpers;
+namespace TodoListApp.WebApi.Models.Helpers;
 
 public static class TodoListMapperApi
 {
@@ -14,7 +14,6 @@ public static class TodoListMapperApi
         {
             Title = model.Title,
             Description = model.Description,
-            OwnerId = model.OwnerId,
         };
     }
 
@@ -45,7 +44,6 @@ public static class TodoListMapperApi
             Title = model.Title,
             Description = model.Description,
             StartDate = model.StartDate,
-            OwnerId = model.OwnerId,
         };
     }
 
@@ -77,7 +75,6 @@ public static class TodoListMapperApi
             Title = model.Title,
             Description = model.Description,
             StartDate = model.StartDate,
-            OwnerId = model.OwnerId,
         };
     }
 

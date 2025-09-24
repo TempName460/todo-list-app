@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TodoListApp.WebApi.Models;
+namespace TodoListApp.WebApi.Models.Models;
 
 public class TaskModel
 {

@@ -9,7 +9,5 @@ namespace TodoListApp.Services.Models
         public string? Description { get; set; }
 
         public DateTime StartDate { get; set; }
-
-        public string OwnerId { get; set; } = string.Empty;
     }
 }

@@ -57,7 +57,6 @@ public class TodoListDatabaseService : ITodoListService
         entity.Title = t.Title;
         entity.Description = t.Description;
         entity.StartDate = t.StartDate;
-        entity.OwnerId = t.OwnerId;
 
         _ = await this.context.SaveChangesAsync();
         return true;

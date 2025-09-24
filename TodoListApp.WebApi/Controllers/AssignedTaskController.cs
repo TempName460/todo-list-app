@@ -1,12 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
-using TodoListApp.Services.Database.Helpers;
 using TodoListApp.Services.Interfaces;
-using TodoListApp.WebApi.Helpers;
-using TodoListApp.WebApi.Models;
+using TodoListApp.WebApi.Models.Helpers;
+using TodoListApp.WebApi.Models.Models;
 
 namespace TodoListApp.WebApi.Controllers;
 
-[Route("api/users/{userId}/tasks")]
+[Route("api/User/{userId}/Task")]
 [ApiController]
 public class AssignedTaskController : ControllerBase
 {
@@ -74,7 +73,7 @@ public class AssignedTaskController : ControllerBase
         }
     }
 
-    [HttpPut("{taskId}/status")]
+    [HttpPut("{taskId}/Status")]
     public async Task<IActionResult> UpdateTaskStatus(int taskId, string userId, TaskStatusUpdateModel model)
     {
         try

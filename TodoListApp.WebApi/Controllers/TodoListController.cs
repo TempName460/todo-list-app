@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.Services.Interfaces;
-using TodoListApp.WebApi.Helpers;
-using TodoListApp.WebApi.Models;
+using TodoListApp.WebApi.Models.Helpers;
+using TodoListApp.WebApi.Models.Models;
 
 namespace TodoListApp.WebApi.Controllers;
 
@@ -30,7 +30,10 @@ public class TodoListController : ControllerBase
             }
 
             var newModel = await this.service.AddAsync(TodoListMapperApi.ToApiModelFromCreateModel(model));
-            return this.CreatedAtAction(nameof(this.GetById), new { id = newModel.Id }, newModel);
+
+            var result = TodoListMapperApi.ToModelFromApiModel(newModel);
+
+            return this.CreatedAtAction(nameof(this.GetById), new { id = result.Id }, result);
         }
         catch (ArgumentNullException exception)
         {

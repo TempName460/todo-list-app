@@ -1,7 +1,15 @@
+using TodoListApp.Services.Interfaces;
+using TodoListApp.Services.WebApi.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpClient<ITodoListService, TodoListWebApiService>(httpClient =>
+{
+    httpClient.BaseAddress = new Uri("https://localhost:5001/");
+});
 
 var app = builder.Build();
 
