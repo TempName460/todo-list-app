@@ -32,7 +32,7 @@ public class TaskController : ControllerBase
             var apiModel = TodoListMapperApi.ToApiModelFromCreateModel(model);
             apiModel.TodoListId = todoListId;
 
-            var newModel = await this.service.AddAsync(apiModel);
+            var newModel = await this.service.AddAsync(todoListId, apiModel);
             return this.CreatedAtAction(nameof(this.GetById), new { todoListId, id = newModel.Id }, newModel);
         }
         catch (ArgumentNullException exception)
@@ -121,7 +121,7 @@ public class TaskController : ControllerBase
             var apiModel = TodoListMapperApi.ToApiModelFromModel(model);
             apiModel.TodoListId = todoListId;
 
-            var res = await this.service.UpdateAsync(apiModel);
+            var res = await this.service.UpdateAsync(todoListId, apiModel);
 
             return res ? this.NoContent() : this.NotFound();
         }

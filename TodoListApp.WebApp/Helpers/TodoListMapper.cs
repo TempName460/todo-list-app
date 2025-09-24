@@ -19,6 +19,22 @@ public static class TodoListMapper
         };
     }
 
+    public static TaskM ToDTOModelFromViewModel(TaskViewModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new TaskM()
+        {
+            Id = model.Id,
+            Title = model.Title,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            EndDate = model.EndDate,
+            IsCompleted = model.IsCompleted,
+            TodoListId = model.TodoListId,
+        };
+    }
+
     public static TodoListViewModel ToViewModelFromToDTOModel(TodoList model)
     {
         ArgumentNullException.ThrowIfNull(model);
@@ -29,6 +45,22 @@ public static class TodoListMapper
             Title = model.Title,
             Description = model.Description,
             StartDate = model.StartDate,
+        };
+    }
+
+    public static TaskViewModel ToViewModelFromToDTOModel(TaskM model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new TaskViewModel()
+        {
+            Id = model.Id,
+            Title = model.Title,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            EndDate = model.EndDate,
+            IsCompleted = model.IsCompleted,
+            TodoListId = model.TodoListId,
         };
     }
 }

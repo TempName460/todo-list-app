@@ -8,7 +8,7 @@ public interface ITaskAssignmentService
     Task<TaskAssignment> AssignTaskAsync(int taskId, string userId);
 
     // Read
-    Task<IEnumerable<TaskModel>> GetAllAsync(string userId, bool? isCompleted = null, string? sortBy = null);
+    Task<IEnumerable<TaskM>> GetAllAsync(string userId, bool? isCompleted = null, string? sortBy = null);
 
     // Update
     Task<bool> UpdateTaskStatusAsync(int taskId, string userId, bool IsCompleted);

@@ -32,7 +32,7 @@ public class TaskAssignmentDatabaseService : ITaskAssignmentService
         return TodoListMapper.ToModel(entity);
     }
 
-    public async Task<IEnumerable<TaskModel>> GetAllAsync(string userId, bool? isCompleted = null, string? sortBy = null)
+    public async Task<IEnumerable<TaskM>> GetAllAsync(string userId, bool? isCompleted = null, string? sortBy = null)
     {
         var res = await this.context.TaskAssignments
             .Where(t => t.UserId == userId)

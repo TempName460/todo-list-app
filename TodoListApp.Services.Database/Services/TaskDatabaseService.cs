@@ -14,9 +14,11 @@ public class TaskDatabaseService : ITaskService
         this.context = context;
     }
 
-    public async Task<TaskModel> AddAsync(TaskModel t)
+    public async Task<TaskM> AddAsync(int todoListId, TaskM t)
     {
         var entity = TodoListMapper.ToEntity(t);
+        entity.TodoListId = todoListId;
+
         _ = this.context.Tasks.Add(entity);
         _ = await this.context.SaveChangesAsync();
 
@@ -38,12 +40,12 @@ public class TaskDatabaseService : ITaskService
         return true;
     }
 
-    public async Task<IEnumerable<TaskModel>> GetAllAsync(int todoListId)
+    public async Task<IEnumerable<TaskM>> GetAllAsync(int todoListId)
     {
         return await this.context.Tasks.Where(t => t.TodoListId == todoListId).Select(t => TodoListMapper.ToModel(t)).ToListAsync();
     }
 
-    public async Task<TaskModel?> GetByIdAsync(int todoListId, int id)
+    public async Task<TaskM?> GetByIdAsync(int todoListId, int id)
     {
         var entity = await this.context.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.TodoListId == todoListId);
 
@@ -55,7 +57,7 @@ public class TaskDatabaseService : ITaskService
         return TodoListMapper.ToModel(entity);
     }
 
-    public async Task<bool> UpdateAsync(TaskModel t)
+    public async Task<bool> UpdateAsync(int todoListId, TaskM t)
     {
         ArgumentNullException.ThrowIfNull(t);
 
@@ -65,6 +67,8 @@ public class TaskDatabaseService : ITaskService
         {
             return false;
         }
+
+        entity.TodoListId = todoListId;
 
         TodoListMapper.ApplyChanges(entity, t);
 

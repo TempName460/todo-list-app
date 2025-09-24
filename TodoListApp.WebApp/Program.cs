@@ -11,6 +11,11 @@ builder.Services.AddHttpClient<ITodoListService, TodoListWebApiService>(httpClie
     httpClient.BaseAddress = new Uri("https://localhost:5001/");
 });
 
+builder.Services.AddHttpClient<ITaskService, TaskWebApiService>(httpClient =>
+{
+    httpClient.BaseAddress = new Uri("https://localhost:5001/");
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

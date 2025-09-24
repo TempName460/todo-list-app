@@ -18,11 +18,11 @@ public static class TodoListMapper
         };
     }
 
-    public static TaskModel ToModel(TaskEntity taskEntity)
+    public static TaskM ToModel(TaskEntity taskEntity)
     {
         ArgumentNullException.ThrowIfNull(taskEntity);
 
-        return new TaskModel
+        return new TaskM
         {
             Id = taskEntity.Id,
             Title = taskEntity.Title,
@@ -61,7 +61,7 @@ public static class TodoListMapper
         };
     }
 
-    public static TaskEntity ToEntity(TaskModel taskModel)
+    public static TaskEntity ToEntity(TaskM taskModel)
     {
         ArgumentNullException.ThrowIfNull(taskModel);
 
@@ -91,7 +91,7 @@ public static class TodoListMapper
     }
 
     // Applying changes
-    public static void ApplyChanges(TaskEntity entity, TaskModel model)
+    public static void ApplyChanges(TaskEntity entity, TaskM model)
     {
         entity.Title = model.Title;
         entity.Description = model.Description;

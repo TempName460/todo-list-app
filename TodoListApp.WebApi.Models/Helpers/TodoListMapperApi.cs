@@ -17,11 +17,11 @@ public static class TodoListMapperApi
         };
     }
 
-    public static Services.Models.TaskModel ToApiModelFromCreateModel(TaskCreateModel model)
+    public static Services.Models.TaskM ToApiModelFromCreateModel(TaskCreateModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        return new Services.Models.TaskModel
+        return new Services.Models.TaskM
         {
             Title = model.Title,
             Description = model.Description,
@@ -47,11 +47,11 @@ public static class TodoListMapperApi
         };
     }
 
-    public static Services.Models.TaskModel ToApiModelFromModel(Models.TaskModel model)
+    public static TaskM ToApiModelFromModel(TaskModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        return new Services.Models.TaskModel
+        return new TaskM
         {
             Id = model.Id,
             Title = model.Title,
@@ -78,11 +78,11 @@ public static class TodoListMapperApi
         };
     }
 
-    public static Models.TaskModel ToModelFromApiModel(Services.Models.TaskModel model)
+    public static TaskModel ToModelFromApiModel(TaskM model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        return new Models.TaskModel
+        return new TaskModel
         {
             Id = model.Id,
             Title = model.Title,
