@@ -3,19 +3,51 @@ using TodoListApp.Services.Database.Entities;
 
 namespace TodoListApp.Services.Database.Context;
 
+/// <summary>
+/// Represents the database context for the to-do list application.
+/// Inherits from <see cref="DbContext"/> and provides access to the application's entities.
+/// </summary>
 public class TodoListDbContext : DbContext
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TodoListDbContext"/> class
+    /// with the specified options.
+    /// </summary>
+    /// <param name="options">The options to configure the database context.</param>
     public TodoListDbContext(DbContextOptions<TodoListDbContext> options)
         : base(options)
     {
     }
 
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the to-do lists.
+    /// </summary>
     public DbSet<TodoListEntity> TodoLists => this.Set<TodoListEntity>();
 
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the tasks.
+    /// </summary>
     public DbSet<TaskEntity> Tasks => this.Set<TaskEntity>();
 
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the task assignments.
+    /// </summary>
     public DbSet<TaskAssignmentEntity> TaskAssignments => this.Set<TaskAssignmentEntity>();
 
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the task-tag relationships.
+    /// </summary>
+    public DbSet<TaskTagEntity> TaskTags => this.Set<TaskTagEntity>();
+
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the tags.
+    /// </summary>
+    public DbSet<TagEntity> Tags => this.Set<TagEntity>();
+
+    /// <summary>
+    /// Configures the entity relationships and seeds initial data for the database.
+    /// </summary>
+    /// <param name="modelBuilder">The model builder used to configure entities.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -60,5 +92,23 @@ public class TodoListDbContext : DbContext
             new TaskAssignmentEntity { Id = 1, TaskId = 1, UserId = "user1" },
             new TaskAssignmentEntity { Id = 2, TaskId = 2, UserId = "user1" },
             new TaskAssignmentEntity { Id = 3, TaskId = 3, UserId = "user2" });
+
+
+        base.OnModelCreating(modelBuilder);
+
+        // Composite key for join table
+        _ = modelBuilder.Entity<TaskTagEntity>()
+            .HasKey(tt => new { tt.TaskId, tt.TagId });
+
+        // Configure relationships (optional but recommended)
+        _ = modelBuilder.Entity<TaskTagEntity>()
+            .HasOne(tt => tt.Tasks)
+            .WithMany(t => t.TaskTags)
+            .HasForeignKey(tt => tt.TaskId);
+
+        _ = modelBuilder.Entity<TaskTagEntity>()
+            .HasOne(tt => tt.Tags)
+            .WithMany(t => t.TaskTags)
+            .HasForeignKey(tt => tt.TagId);
     }
 }

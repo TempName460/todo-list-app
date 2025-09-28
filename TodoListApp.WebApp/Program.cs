@@ -6,14 +6,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddHttpClient<ITodoListService, TodoListWebApiService>(httpClient =>
+builder.Services.AddHttpClient<ITodoListWebApiService, TodoListWebApiService>(httpClient =>
 {
     httpClient.BaseAddress = new Uri("https://localhost:5001/");
 });
 
-builder.Services.AddHttpClient<ITaskService, TaskWebApiService>(httpClient =>
+builder.Services.AddHttpClient<ITaskWebApiService, TaskWebApiService>(httpClient =>
 {
     httpClient.BaseAddress = new Uri("https://localhost:5001/");
+});
+
+builder.Services.AddHttpClient<ITaskAssignmentWebApiService, TaskAssignmentWebApiService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:5001/");
 });
 
 var app = builder.Build();

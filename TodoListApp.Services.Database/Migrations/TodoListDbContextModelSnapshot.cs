@@ -22,6 +22,40 @@ namespace TodoListApp.Services.Database.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TagEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Urgent"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Home"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Work"
+                        });
+                });
+
             modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskAssignmentEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -102,9 +136,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 1,
                             Description = "Complete the final report for Q4",
-                            EndDate = new DateTime(2025, 9, 26, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(266),
+                            EndDate = new DateTime(2025, 9, 29, 21, 32, 44, 744, DateTimeKind.Utc).AddTicks(7456),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(264),
+                            StartDate = new DateTime(2025, 9, 28, 3, 32, 44, 744, DateTimeKind.Local).AddTicks(7455),
                             Title = "Finish project report",
                             TodoListId = 1
                         },
@@ -112,9 +146,9 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 2,
                             Description = "Slides for Monday meeting",
-                            EndDate = new DateTime(2025, 9, 25, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(279),
+                            EndDate = new DateTime(2025, 9, 28, 21, 32, 44, 744, DateTimeKind.Utc).AddTicks(7460),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(278),
+                            StartDate = new DateTime(2025, 9, 28, 3, 32, 44, 744, DateTimeKind.Local).AddTicks(7459),
                             Title = "Prepare meeting slides",
                             TodoListId = 1
                         },
@@ -122,11 +156,48 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 3,
                             Description = "Milk, eggs, bread",
-                            EndDate = new DateTime(2025, 9, 27, 18, 2, 55, 616, DateTimeKind.Utc).AddTicks(283),
+                            EndDate = new DateTime(2025, 9, 30, 21, 32, 44, 744, DateTimeKind.Utc).AddTicks(7461),
                             IsCompleted = false,
-                            StartDate = new DateTime(2025, 9, 25, 0, 2, 55, 616, DateTimeKind.Local).AddTicks(282),
+                            StartDate = new DateTime(2025, 9, 28, 3, 32, 44, 744, DateTimeKind.Local).AddTicks(7461),
                             Title = "Buy groceries",
                             TodoListId = 2
+                        });
+                });
+
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskTagEntity", b =>
+                {
+                    b.Property<int>("TaskId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TaskId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("TaskTagEntity");
+
+                    b.HasData(
+                        new
+                        {
+                            TaskId = 1,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            TaskId = 2,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            TaskId = 3,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            TaskId = 3,
+                            TagId = 1
                         });
                 });
 
@@ -157,14 +228,14 @@ namespace TodoListApp.Services.Database.Migrations
                         {
                             Id = 1,
                             Description = "This is seeded data.",
-                            StartDate = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Local),
+                            StartDate = new DateTime(2025, 9, 28, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Sample List"
                         },
                         new
                         {
                             Id = 2,
                             Description = "Buy milk, eggs, bread",
-                            StartDate = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Local),
+                            StartDate = new DateTime(2025, 9, 28, 0, 0, 0, 0, DateTimeKind.Local),
                             Title = "Groceries"
                         });
                 });
@@ -191,9 +262,35 @@ namespace TodoListApp.Services.Database.Migrations
                     b.Navigation("TodoList");
                 });
 
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskTagEntity", b =>
+                {
+                    b.HasOne("TodoListApp.Services.Database.Entities.TagEntity", "Tags")
+                        .WithMany("TaskTags")
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TodoListApp.Services.Database.Entities.TaskEntity", "Tasks")
+                        .WithMany("TaskTags")
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tags");
+
+                    b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("TodoListApp.Services.Database.Entities.TagEntity", b =>
+                {
+                    b.Navigation("TaskTags");
+                });
+
             modelBuilder.Entity("TodoListApp.Services.Database.Entities.TaskEntity", b =>
                 {
                     b.Navigation("Assignments");
+
+                    b.Navigation("TaskTags");
                 });
 
             modelBuilder.Entity("TodoListApp.Services.Database.Entities.TodoListEntity", b =>
