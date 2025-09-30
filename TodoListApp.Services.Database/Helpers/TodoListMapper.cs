@@ -88,6 +88,26 @@ public static class TodoListMapper
         };
     }
 
+    /// <summary>
+    /// Maps a <see cref="CommentEntity"/> to a <see cref="Comment"/> model.
+    /// </summary>
+    /// <param name="entity">The database entity to map.</param>
+    /// <returns>A mapped <see cref="Comment"/> model.</returns>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="tag"/> is null.</exception>
+    public static Comment ToModel(CommentEntity entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        return new Comment
+        {
+            Id = entity.Id,
+            Description = entity.Description,
+            StartDate = entity.StartDate,
+            UpdatedDate = entity.UpdatedDate,
+            TaskId = entity.TaskId,
+        };
+    }
+
     // ------------------- ToEntity ---------------------------------------------------------------------------------------
 
     /// <summary>
@@ -126,7 +146,6 @@ public static class TodoListMapper
             Description = taskModel.Description,
             StartDate = taskModel.StartDate,
             EndDate = taskModel.EndDate,
-            //TaskStatusId = taskModel.TaskStatusId,
             IsCompleted = taskModel.IsCompleted,
             TodoListId = taskModel.TodoListId,
         };
@@ -167,6 +186,26 @@ public static class TodoListMapper
         };
     }
 
+    /// <summary>
+    /// Maps a <see cref="Comment"/> model to a <see cref="CommentEntity"/>.
+    /// </summary>
+    /// <param name="model">The model to map.</param>
+    /// <returns>A mapped <see cref="CommentEntity"/>.</returns>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="model"/> is null.</exception>
+    public static CommentEntity ToEntity(Comment model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new CommentEntity
+        {
+            Id = model.Id,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            UpdatedDate = model.UpdatedDate,
+            TaskId = model.TaskId,
+        };
+    }
+
     // ------------------------- Utilities -------------------------------------------------------------------------
 
     /// <summary>
@@ -180,9 +219,21 @@ public static class TodoListMapper
         entity.Description = model.Description;
         entity.StartDate = model.StartDate;
         entity.EndDate = model.EndDate;
-        //entity.TaskStatusId = model.TaskStatusId;
         entity.IsCompleted = model.IsCompleted;
         entity.TodoListId = model.TodoListId;
+    }
+
+    /// <summary>
+    /// Applies changes from a <see cref="Comment"/> model to an existing <see cref="CommentEntity"/>.
+    /// </summary>
+    /// <param name="entity">The target entity to update.</param>
+    /// <param name="model">The model containing the new values.</param>
+    public static void ApplyChanges(CommentEntity entity, Comment model)
+    {
+        entity.Id = model.Id;
+        entity.Description = model.Description;
+        entity.UpdatedDate = model.UpdatedDate;
+        entity.TaskId = model.TaskId;
     }
 
     /// <summary>

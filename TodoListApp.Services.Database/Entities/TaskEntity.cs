@@ -36,7 +36,7 @@ public class TaskEntity
     public bool IsCompleted { get; set; }
 
     /// <summary>
-    /// Gets or sets Task Entity TodoList Id
+    /// Gets or sets Task Entity TodoList Id.
     /// </summary>
     public int TodoListId { get; set; }
 
@@ -56,4 +56,10 @@ public class TaskEntity
     /// Gets or sets the collection of task-tag relationships that link this tag to tasks.
     /// </summary>
     public ICollection<TaskTagEntity> TaskTags { get; set; } = new List<TaskTagEntity>();
+
+    /// <summary>
+    /// Gets or sets the navigation property to the related Comment entity.
+    /// Many-to-many relationship: a Task can have many Comments.
+    /// </summary>
+    public ICollection<CommentEntity> Comments { get; set; } = new List<CommentEntity>();
 }

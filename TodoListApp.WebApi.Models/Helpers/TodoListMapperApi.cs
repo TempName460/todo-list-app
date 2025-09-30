@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using TodoListApp.Services.Models;
 using TodoListApp.WebApi.Models.Models;
 
@@ -44,6 +45,21 @@ public static class TodoListMapperApi
             EndDate = model.EndDate,
             IsCompleted = model.IsCompleted,
             TodoListId = model.TodoListId,
+        };
+    }
+
+    /// <summary>
+    /// Maps a <see cref="CommentCreateModel"/> to a domain <see cref="Comment"/>.
+    /// </summary>
+    /// <param name="model">The creation model received from the API request.</param>
+    /// <returns>A domain model representing the task.</returns>
+    public static Comment ToApiModelFromCreateModel(CommentCreateModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new Comment
+        {
+            Description = model.Description,
         };
     }
 
@@ -98,6 +114,24 @@ public static class TodoListMapperApi
         };
     }
 
+
+    /// <summary>
+    /// Maps a <see cref="CommentModel"/> (API DTO) to a domain <see cref="Comment"/>.
+    /// </summary>
+    public static Comment ToApiModelFromModel(CommentModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new Comment
+        {
+            Id = model.Id,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            UpdatedDate = model.UpdatedDate,
+            TaskId = model.TaskId,
+        };
+    }
+
     // ---------------------------------- ToModelFromApiModel ------------------------------------------------------
 
     /// <summary>
@@ -146,6 +180,23 @@ public static class TodoListMapperApi
         {
             Id = model.Id,
             Name = model.Name,
+        };
+    }
+
+    /// <summary>
+    /// Maps a domain <see cref="Comment"/> to an API <see cref="CommentModel"/>.
+    /// </summa
+    public static CommentModel ToModelFromApiModel(Comment model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        return new CommentModel
+        {
+            Id = model.Id,
+            Description = model.Description,
+            StartDate = model.StartDate,
+            UpdatedDate = model.UpdatedDate,
+            TaskId = model.TaskId,
         };
     }
 

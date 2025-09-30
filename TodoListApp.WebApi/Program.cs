@@ -17,6 +17,7 @@ builder.Services.AddScoped<ITaskService, TaskDatabaseService>();
 builder.Services.AddScoped<ITaskAssignmentService, TaskAssignmentDatabaseService>();
 builder.Services.AddScoped<ISearchService, SearchDatabaseService>();
 builder.Services.AddScoped<ITagService, TagDatabaseService>();
+builder.Services.AddScoped<ICommentService, CommentDatabaseService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

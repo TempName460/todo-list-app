@@ -116,9 +116,9 @@ public class TaskDatabaseService : ITaskService
             return false;
         }
 
-        entity.TodoListId = todoListId;
-
         TodoListMapper.ApplyChanges(entity, t);
+
+        entity.TodoListId = todoListId;
 
         _ = await this.context.SaveChangesAsync();
         return true;

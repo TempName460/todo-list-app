@@ -19,7 +19,7 @@ public class TodoListDbContext : DbContext
     {
     }
 
-    /// <summary>
+    /// <summary>`
     /// Gets the <see cref="DbSet{TEntity}"/> representing the to-do lists.
     /// </summary>
     public DbSet<TodoListEntity> TodoLists => this.Set<TodoListEntity>();
@@ -43,6 +43,11 @@ public class TodoListDbContext : DbContext
     /// Gets the <see cref="DbSet{TEntity}"/> representing the tags.
     /// </summary>
     public DbSet<TagEntity> Tags => this.Set<TagEntity>();
+
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> representing the tags.
+    /// </summary>
+    public DbSet<CommentEntity> Comments => this.Set<CommentEntity>();
 
     /// <summary>
     /// Configures the entity relationships and seeds initial data for the database.
@@ -93,9 +98,6 @@ public class TodoListDbContext : DbContext
             new TaskAssignmentEntity { Id = 2, TaskId = 2, UserId = "user1" },
             new TaskAssignmentEntity { Id = 3, TaskId = 3, UserId = "user2" });
 
-
-        base.OnModelCreating(modelBuilder);
-
         // Composite key for join table
         _ = modelBuilder.Entity<TaskTagEntity>()
             .HasKey(tt => new { tt.TaskId, tt.TagId });
@@ -110,5 +112,19 @@ public class TodoListDbContext : DbContext
             .HasOne(tt => tt.Tags)
             .WithMany(t => t.TaskTags)
             .HasForeignKey(tt => tt.TagId);
+
+        _ = modelBuilder.Entity<CommentEntity>()
+            .HasKey(c => c.Id);
+
+        _ = modelBuilder.Entity<CommentEntity>()
+            .HasOne(c => c.Task)
+            .WithMany(t => t.Comments)
+            .HasForeignKey(c => c.TaskId);
+
+        _ = modelBuilder.Entity<TaskTagEntity>().HasData(
+        new { TaskId = 1, TagId = 1 },
+        new { TaskId = 2, TagId = 2 },
+        new { TaskId = 3, TagId = 2 },
+        new { TaskId = 3, TagId = 1 });
     }
 }
