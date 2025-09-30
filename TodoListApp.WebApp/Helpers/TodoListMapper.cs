@@ -1,3 +1,4 @@
+using System.Globalization;
 using TodoListApp.Services.Models;
 using TodoListApp.WebApp.Models;
 
@@ -156,6 +157,27 @@ public static class TodoListMapper
             UserId = userId,
             IsCompleted = isCompleted,
             SortBy = sortBy,
+            PageNum = pageNum,
+            PageSize = pageSize,
+        };
+    }
+
+    public static PaginatedSearchTaskViewModel ToPaginatedSearchTaskViewModel(Paginated<TaskM> lists, string? title, DateTime? createdFrom, DateTime? createdTo, DateTime? dueFrom, DateTime? dueTo, int pageNum = 1, int pageSize = 5)
+    {
+        ArgumentNullException.ThrowIfNull(lists);
+
+        return new PaginatedSearchTaskViewModel()
+        {
+            Items = lists.Items.Select(m => ToViewModelFromToDTOModel(m)),
+            TotalItems = lists.TotalItems,
+            ItemsPerPage = lists.ItemsPerPage,
+            CurrentPage = lists.CurrentPage,
+            TodoListId = lists.Items.First().TodoListId,
+            Title = title,
+            CreatedFrom = createdFrom,
+            CreatedTo = createdTo,
+            DueFrom = dueFrom,
+            DueTo = dueTo,
             PageNum = pageNum,
             PageSize = pageSize,
         };

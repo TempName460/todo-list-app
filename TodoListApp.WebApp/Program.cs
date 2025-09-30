@@ -21,6 +21,11 @@ builder.Services.AddHttpClient<ITaskAssignmentWebApiService, TaskAssignmentWebAp
     client.BaseAddress = new Uri("https://localhost:5001/");
 });
 
+builder.Services.AddHttpClient<ISearchWebApiService, SearchWebApiService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:5001/");
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
